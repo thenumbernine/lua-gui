@@ -109,8 +109,8 @@ function Widget:init(args)
 	-- use tables as parameter lists
 	-- handle parent first
 	if args.parent then
-		assert(getmetatable(args.parent) ~= Widget)
-		self:setParent(args.parent[1])
+		assert.eq(getmetatable(args.parent), Widget)
+		self:setParent(args.parent)
 	end
 
 	for k,v in pairs(args) do

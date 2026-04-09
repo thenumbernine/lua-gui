@@ -15,13 +15,13 @@ function ScrollbarWidget:init(args)
 	ScrollbarWidget.super.init(self, args)
 
 	if args.horz then
-		self.scrollLeft = self.gui:widget{text='<', parent={self}, size={1,1}}
-		self.scrollRight = self.gui:widget{text='>', parent={self}, size={1,1}}
-		self.scrollTab = self.gui:widget{class=ScrollTabWidget, pos={self.tabSize, 1}, parent={self}}
+		self.scrollLeft = self.gui:widget{text='<', parent=self, size={1,1}}
+		self.scrollRight = self.gui:widget{text='>', parent=self, size={1,1}}
+		self.scrollTab = self.gui:widget{class=ScrollTabWidget, pos={self.tabSize, 1}, parent=self}
 	else
-		self.scrollUp = self.gui:widget{text='^', parent={self}, size={1,1}}
-		self.scrollDown = self.gui:widget{text='v', parent={self}, size={1,1}}
-		self.scrollTab = self.gui:widget{class=ScrollTabWidget, pos={1, self.tabSize}, parent={self}}
+		self.scrollUp = self.gui:widget{text='^', parent=self, size={1,1}}
+		self.scrollDown = self.gui:widget{text='v', parent=self, size={1,1}}
+		self.scrollTab = self.gui:widget{class=ScrollTabWidget, pos={1, self.tabSize}, parent=self}
 	end
 	self.scrollTab.owner = self
 
