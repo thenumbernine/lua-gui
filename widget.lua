@@ -93,7 +93,9 @@ function Widget:init(args)
 --]]
 
 	local function handleargkv(k,v)
-		if self[k] and type(self[k]) == 'function' then
+		if self[k]
+		and type(self[k]) == 'function'
+		then
 			if type(args[k]) == 'table' then
 				self[k](self, table.unpack(args[k]))
 			else
@@ -114,7 +116,9 @@ function Widget:init(args)
 	end
 
 	for k,v in pairs(args) do
-		if k ~= 'parent' and k ~= 'class' then	-- already handled
+		if k ~= 'parent'
+		and k ~= 'class'
+		then	-- already handled
 			handleargkv(k,v)
 		end
 	end

@@ -12,13 +12,22 @@ function App:initGL()
 	}
 
 	self.text = require 'gui.widget.text'{
-		text = 'testing',
 		gui = self.gui,
-		parent = self.gui.root,	-- why did I require the arg to be wrapped in {} ...
-		--backgroundColor = {0,0,1,1},	-- TODO
-		--size = {30, 5},	-- size gets resized by .text so...
+		text = 'testing',
+		parent = self.gui.root,
+		pos = {1,1},
 	}
-	--self.text:size(30, 5)	-- hmm can't see backgroundColor ...
+
+	self.button = require 'gui.widget'{
+		gui = self.gui,
+		text = 'clickme',
+		parent = self.gui.root,
+		pos = {1,2},
+		onClick = function(menu, e, x, y)
+			-- TODO implement this when you have a mouse that works, and deskpace to use it, and aren't surrounded by so much noise that you can't think
+			print'got click'
+		end,
+	}
 
 	self.vx = .001
 	self.vy = .001
@@ -28,30 +37,6 @@ function App:update()
 	App.super.update(self)
 	gl.glClear(gl.GL_COLOR_BUFFER_BIT)
 	self.gui:update()
-
-	-- why did I wrap function getters like this ...
-	local gw, gh = self.gui.root:size()
-	local tx, ty = self.text:pos()
-	local tw, th = self.text:size()
-	tx = tx + self.vx
-	ty = ty + self.vy
-	if tx < 0 then
-		tx = 0
-		self.vx = math.abs(self.vx)
-	end
-	if tx + tw > gw then
-		tx = gw - tw
-		self.vx = -math.abs(self.vx)
-	end
-	if ty < 0 then
-		ty = 0
-		self.vy = math.abs(self.vy)
-	end
-	if ty + th > gh then
-		ty = gh - th
-		self.vy = -math.abs(self.vy)
-	end
-	self.text:pos(tx, ty)
 end
 
 return App():run()

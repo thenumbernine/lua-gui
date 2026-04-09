@@ -92,6 +92,15 @@ function GUI:getInput(menu, event, eventPos)
 		end
 	end
 
+	if mouse.leftClick
+	and menu.onClick
+	then
+		res = menu:onClick(event, table.unpack(eventPos)) or 'continue'
+		if res ~= 'continue' then
+			self.gotInputFlag = true
+		end
+	end
+
 	if menu.mouseEvent then
 		res = menu:mouseEvent(event, table.unpack(eventPos)) or 'continue'
 		if res ~= 'continue' then
