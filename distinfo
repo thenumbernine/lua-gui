@@ -22,7 +22,7 @@ files = {
 	"widget/text.lua",
 	"widget/textfield.lua",
 }
-if ffi.os == "Android" and ffi.arch == "arm" then
+if targetOS == "Android" and targetArch == "arm" then
 	table.append(files, {
 		"bin/Android/arm/libbrotlicommon.so",
 		"bin/Android/arm/libbrotlidec.so",
