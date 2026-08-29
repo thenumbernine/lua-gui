@@ -78,7 +78,7 @@ static helper function for loading
 maybe it should go in its own function?
 args:
 	file = (optional) font file, nil means use a default, probably arial.ttf
-	font = (optional) TODO 
+	font = (optional) TODO
 	size = font size to render, default 16
 -or- string for just args.file
 --]]
@@ -155,7 +155,7 @@ function Font:trueTypeToImage(args)
 		error("failed to find "..tostring(ttfn))
 	end
 
-	-- TODO magic numbers ... 
+	-- TODO magic numbers ...
 	-- these constants are pretty ubiquotous throughout the gui library, but I don't think they are defined in any one place...
 	local charbounds = {}
 	local charsWide = 16
@@ -168,7 +168,7 @@ function Font:trueTypeToImage(args)
 	-- freetype init
 	local library = ffi.new'FT_Library[1]'
 	assert.eq(0, ft.FT_Init_FreeType(library), 'FT_Init_Library')
-			
+
 	local face = ffi.new'FT_Face[1]'
 	assert.eq(0, ft.FT_New_Face(
 		library[0],
@@ -209,7 +209,7 @@ function Font:trueTypeToImage(args)
 			local dstx = i * charWidth + slot.bitmap_left
 			for y=0,bitmap.rows-1 do
 				local dsty = j * charHeight
-					+ y 
+					+ y
 					-- + (charHeight - slot.bitmap_top)	-- how much to offset the char to get to baseline
 				local dstp = image.buffer + image.channels * (dstx + dsty * image.width)
 				for x=0,bitmap.width-1 do
