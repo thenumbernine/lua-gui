@@ -1,6 +1,6 @@
-### LuaJIT OpenGL SDL-Based Widget Library.
+[![BuyMeACoffee](https://img.shields.io/badge/BuyMeA-Coffee-tan.svg)](https://buymeacoffee.com/thenumbernine)<br>
 
-[![Donate via Stripe](https://img.shields.io/badge/Donate-Stripe-green.svg)](https://buy.stripe.com/00gbJZ0OdcNs9zi288)<br>
+### LuaJIT OpenGL SDL-Based Widget Library.
 
 I wrote this for a pure opengl gui based on an older C++ implementation.   I wrote that when there weren't many options available.
 
