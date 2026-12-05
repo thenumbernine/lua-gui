@@ -180,7 +180,7 @@ function Font:trueTypeToImage(args)
 
 	for j=0,charsHigh-1 do
 		for i=0,charsWide-1 do
-			local ch = bit.band(0xff, i + charsWide * j + 32)
+			local ch = 0xff & (i + charsWide * j + 32)
 			local chstr = string.char(ch)
 
 			assert.eq(0, ft.FT_Load_Char(face[0], ch, ft.FT_LOAD_RENDER), 'FT_Load_Char')
@@ -412,8 +412,8 @@ function Font:drawUnpacked(...)
 			if maxx < lettermaxx then maxx = lettermaxx end
 
 			if not dontRender then
-				local tx = bit.band(charIndex, 15)
-				local ty = bit.rshift(charIndex, 4) - 2
+				local tx = charIndex & 15
+				local ty = (charIndex >> 4) - 2
 				self:drawQuad(
 					cursorX + posX,
 					cursorY + posY + yofs,
@@ -462,12 +462,12 @@ end
 function Font:drawQuad_immediate(drawX, drawY, tx, ty, startWidth, finishWidth, fontSizeX, fontSizeY)
 	for i=0,3 do
 		local vtxX, vtxY
-		if bit.band(i, 2) == 0 then
+		if i & 2 == 0 then
 			vtxX = startWidth
 		else
 			vtxX = finishWidth
 		end
-		if bit.band(i, 1) == bit.rshift(bit.band(i,2),1) then
+		if i & 1 == (i & 2) >> 1 then
 			vtxY = 0
 		else
 			vtxY = 1

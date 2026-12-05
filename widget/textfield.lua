@@ -136,7 +136,7 @@ function TextFieldWidget:keyEditString(sdlevent)
 		--and unicode < 0x80
 		then
 			-- not working in SDL ...
-			if bit.band(sdlevent.key.mod, sdl.KMOD_SHIFT) ~= 0 then
+			if sdlevent.key.mod & sdl.KMOD_SHIFT ~= 0 then
 				local upperUnicodeChar = toUpperCase[string.char(unicode)]
 				if upperUnicodeChar then
 					unicode = upperUnicodeChar:byte()
