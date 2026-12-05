@@ -360,20 +360,20 @@ function GUI:update()
 		local event = 0
 
 		if self.keyDownMap and (self.keyDownMap[sdl.SDLK_LGUI] or self.keyDownMap[sdl.SDLK_RGUI]) then
-			if mouse.leftPress then event = bit.bor(event, 2)
-			elseif mouse.leftRelease then event = bit.bor(event, 128)
-			elseif mouse.leftDown then event = bit.bor(event, 16)
+			if mouse.leftPress then event = event | 2
+			elseif mouse.leftRelease then event = event | 128
+			elseif mouse.leftDown then event = event | 16
 			end
 		else
-			if mouse.leftPress then event = bit.bor(event, 1)
-			elseif mouse.leftRelease then event = bit.bor(event, 64)
-			elseif mouse.leftDown then event = bit.bor(event, 8)
+			if mouse.leftPress then event = event | 1
+			elseif mouse.leftRelease then event = event | 64
+			elseif mouse.leftDown then event = event | 8
 			end
 		end
 
-		if mouse.rightPress then event = bit.bor(event, 2)
-		elseif mouse.rightRelease then event = bit.bor(event, 128)
-		elseif mouse.rightDown then event = bit.bor(event, 16)
+		if mouse.rightPress then event = event | 2
+		elseif mouse.rightRelease then event = event | 128
+		elseif mouse.rightDown then event = event | 16
 		end
 
 		local mousepos = vec2(
